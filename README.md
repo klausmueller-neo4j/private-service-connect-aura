@@ -45,7 +45,7 @@ Alternatively, export a service account key via `GOOGLE_APPLICATION_CREDENTIALS`
 ```hcl
 project_id              = "<YOUR_PROJECT_ID>"
 region                  = "europe-west1"              # must match Aura service attachment region
-network_name            = "private-link-support"
+network_name            = "psc-aura"
 
 subnets = {
   subnet-a = {
@@ -59,8 +59,8 @@ subnets = {
 }
 
 psc_subnet_name         = "subnet-a"                   # subnet key to host the PSC IP
-aura_service_attachment = "https://www.googleapis.com/compute/v1/projects/ni-production-b9ok/regions/europe-west1/serviceAttachments/db-ingress-private"
-aura_fqdn               = "*.production-orch-0612.neo4j.io."
+aura_service_attachment = "https://www.googleapis.com/compute/v1/projects/<ni-production-000>/regions/europe-west1/serviceAttachments/db-ingress-private"
+aura_fqdn               = "*.production-orch-<id>.neo4j.io."
 
 # optional test VM settings
 test_vm_name            = "psc-test"
@@ -98,25 +98,21 @@ gcloud compute ssh psc-test --zone=europe-west1-b
 3) From the VM, confirm DNS override and connectivity:
 
 ```bash
-dig +short <database>.production-orch-0612.neo4j.io         # should resolve to the PSC IP (10.x)
-nc -vz <database>.production-orch-0612.neo4j.io 443         # HTTPS
-nc -vz <database>.production-orch-0612.neo4j.io 7687        # Neo4j Bolt
+dig +short <database>.production-orch-<id>.neo4j.io         # should resolve to the PSC IP (10.x)
+nc -vz <database>.production-orch-<id>.neo4j.io 443         # HTTPS
+nc -vz <database>.production-orch-<id>.neo4j.io 7687        # Neo4j Bolt
 ```
 
-If you have a specific Aura instance hostname like `abcd1234.production-orch-0612.neo4j.io`, you can test TLS/SNI directly:
+If you have a specific Aura instance hostname like `<database>.production-orch-<id>.neo4j.io`, you can test TLS/SNI directly:
 
 ```bash
-curl -svk https://abcd1234.production-orch-0612.neo4j.io/ | head
+curl -svk https://<database>.production-orch-<id>.neo4j.io/ | head
 ```
 
-> Tip: If subdomains like `abcd1234.production-orch-0612.neo4j.io` don’t resolve, add an additional response policy rule for the wildcard `*.production-orch-0612.neo4j.io` pointing to the same PSC IP.
+> Tip: If subdomains like `<database>.production-orch-<id>.neo4j.io` don’t resolve, add an additional response policy rule for the wildcard `*.production-orch-<id>.neo4j.io` pointing to the same PSC IP.
 
 ### Clean up
 
 ```bash
 terraform destroy -auto-approve
 ```
-
-### Reference
-
-- Cloud DNS Response Policies (console): [Response Policies UI](https://console.cloud.google.com/net-services/dns/response-policies/list?project=neo4j-customersupport-team)
