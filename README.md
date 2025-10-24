@@ -116,3 +116,16 @@ curl -svk https://<database>.production-orch-<id>.neo4j.io/ | head
 ```bash
 terraform destroy -auto-approve
 ```
+
+### References
+
+- Private Service Connect overview: https://cloud.google.com/vpc/docs/private-service-connect
+- Connecting to published services (PSC consumer endpoints): https://cloud.google.com/vpc/docs/private-service-connect#connect-endpoints
+- PSC for Google APIs and services (global pattern): https://cloud.google.com/vpc/docs/configure-private-service-connect-apis
+- Compute Addresses REST (purpose values incl. GCE_ENDPOINT): https://cloud.google.com/compute/docs/reference/rest/v1/addresses
+- gcloud: create address (purpose flags including GCE_ENDPOINT / PRIVATE_SERVICE_CONNECT): https://cloud.google.com/sdk/gcloud/reference/compute/addresses/create
+- Terraform: regional forwarding rule (PSC consumer): https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_forwarding_rule
+- Terraform: global forwarding rule (PSC to Google APIs): https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_global_forwarding_rule
+- Terraform: address resource: https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_address
+- Terraform: DNS response policy: https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dns_response_policy
+- Terraform: DNS response policy rule: https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/dns_response_policy_rule
