@@ -67,6 +67,7 @@ data "google_compute_image" "debian" {
 }
 
 resource "google_compute_instance" "test_vm" {
+  count        = var.create_test_vm ? 1 : 0
   name         = var.test_vm_name
   machine_type = var.test_vm_machine_type
   zone         = var.test_vm_zone

@@ -20,10 +20,10 @@ output "subnet_self_links" {
 
 output "test_vm_internal_ip" {
   description = "Internal IP of the test VM"
-  value       = try(google_compute_instance.test_vm.network_interface[0].network_ip, null)
+  value       = length(google_compute_instance.test_vm) > 0 ? google_compute_instance.test_vm[0].network_interface[0].network_ip : null
 }
 
 output "test_vm_external_ip" {
   description = "External IP of the test VM (if any)"
-  value       = try(google_compute_instance.test_vm.network_interface[0].access_config[0].nat_ip, null)
+  value       = length(google_compute_instance.test_vm) > 0 ? try(google_compute_instance.test_vm[0].network_interface[0].access_config[0].nat_ip, null) : null
 }

@@ -51,6 +51,12 @@ variable "aura_fqdn" {
   type        = string
 }
 
+variable "create_test_vm" {
+  description = "Whether to create the test VM"
+  type        = bool
+  default     = true
+}
+
 variable "test_vm_name" {
   description = "Name of the test VM instance"
   type        = string

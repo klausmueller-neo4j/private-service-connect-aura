@@ -1,0 +1,58 @@
+# Example terraform.tfvars with explanations for each variable
+
+# GCP project where resources will be created
+project_id = "your-gcp-project-id"
+
+# Region used for regional resources (VPC subnets, PSC endpoint, address)
+# Must match the region of the Aura service attachment you are connecting to
+region = "europe-west1"
+
+# Name of the VPC network to create (custom mode, no auto subnets)
+network_name = "psc-aura"
+
+# Map of subnets to create. Keys are arbitrary names; values define each subnet.
+# - ip_cidr_range: CIDR within your RFC1918 space
+# - region: Region for the subnet (should align with var.region when used by PSC)
+# - private_ip_google_access (optional): Whether Private Google Access is enabled (defaults to true)
+subnets = {
+  subnet-a = {
+    ip_cidr_range = "10.10.0.0/24"
+    region        = "europe-west1"
+    # private_ip_google_access = true  # optional; default is true
+  }
+  subnet-b = {
+    ip_cidr_range = "10.10.1.0/24"
+    region        = "europe-west1"
+  }
+}
+
+# Which subnet (by key from var.subnets) should host the PSC endpoint IP address
+psc_subnet_name = "subnet-a"
+
+# Aura service attachment URL for your region/tenant. This is provided by Neo4j Aura
+# and must be a regional Compute serviceAttachment URL matching var.region
+# Example format:
+aura_service_attachment = "https://www.googleapis.com/compute/v1/projects/<aura-project>/regions/<region>/serviceAttachments/db-ingress-private"
+
+# Aura FQDN that your applications use to connect. Include trailing dot.
+# Use a wildcard if you want a single response policy to cover many instances
+#   e.g., "*.production-orch-<id>.neo4j.io."
+aura_fqdn = "*.production-orch-0000.neo4j.io."
+
+# Whether to create a small test VM to validate DNS and connectivity
+create_test_vm = true
+
+# Test VM configuration (used only when create_test_vm = true)
+test_vm_name         = "psc-test"
+# Zone must be within the selected region
+test_vm_zone         = "europe-west1-b"
+test_vm_machine_type = "e2-micro"
+
+# Subnet (by key from var.subnets) where the test VM is placed
+test_vm_subnet_name = "subnet-a"
+
+# CIDR ranges allowed to SSH to the test VM. Tighten for production.
+# Consider using IAP instead of 0.0.0.0/0
+ssh_source_ranges = [
+  "0.0.0.0/0"
+]
